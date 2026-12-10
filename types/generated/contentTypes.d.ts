@@ -480,6 +480,144 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAuspiciadorAuspiciador extends Struct.CollectionTypeSchema {
+  collectionName: 'auspiciadors';
+  info: {
+    displayName: 'Auspiciador';
+    pluralName: 'auspiciadors';
+    singularName: 'auspiciador';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::auspiciador.auspiciador'
+    > &
+      Schema.Attribute.Private;
+    logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    nombre: Schema.Attribute.String;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface ApiCuerpoTecnicoCuerpoTecnico
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'cuerpo_tecnicos';
+  info: {
+    displayName: 'Cuerpo Tecnico';
+    pluralName: 'cuerpo-tecnicos';
+    singularName: 'cuerpo-tecnico';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    cargo: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    especialidad: Schema.Attribute.String;
+    foto: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::cuerpo-tecnico.cuerpo-tecnico'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiExperienciaInternacionalExperienciaInternacional
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'experiencia_internacionals';
+  info: {
+    displayName: 'Experiencia Internacional';
+    pluralName: 'experiencia-internacionals';
+    singularName: 'experiencia-internacional';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anio: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.RichText;
+    destacada: Schema.Attribute.Boolean;
+    destino: Schema.Attribute.String;
+    galeria: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::experiencia-internacional.experiencia-internacional'
+    > &
+      Schema.Attribute.Private;
+    portada: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    publishedAt: Schema.Attribute.DateTime;
+    titulo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
+export interface ApiGaleriaItemGaleriaItem extends Struct.CollectionTypeSchema {
+  collectionName: 'galeria_items';
+  info: {
+    displayName: 'Galeria Item';
+    pluralName: 'galeria-items';
+    singularName: 'galeria-item';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    archivo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    categoria: Schema.Attribute.Enumeration<
+      ['entrenamientos', 'competencias', 'actividades', 'premiaciones']
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    fecha: Schema.Attribute.Date;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::galeria-item.galeria-item'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    titulo: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
 export interface ApiGlobalConfigGlobalConfig extends Struct.SingleTypeSchema {
   collectionName: 'global_configs';
   info: {
@@ -506,6 +644,8 @@ export interface ApiGlobalConfigGlobalConfig extends Struct.SingleTypeSchema {
       'images' | 'files' | 'videos' | 'audios'
     >;
     mensajeWhatsApp: Schema.Attribute.String;
+    mostrarBotonPago: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     publishedAt: Schema.Attribute.DateTime;
     telefonoWhatsApp: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -561,12 +701,12 @@ export interface ApiInscripcionInscripcion extends Struct.CollectionTypeSchema {
   };
   attributes: {
     aceptaPrivacidad: Schema.Attribute.Boolean & Schema.Attribute.Required;
-    anioNacimiento: Schema.Attribute.Integer & Schema.Attribute.Required;
     correo: Schema.Attribute.Email & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     estado: Schema.Attribute.Enumeration<['Nuevo', 'Contactado', 'Inscrito']>;
+    fechaNacimiento: Schema.Attribute.Date;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -575,10 +715,47 @@ export interface ApiInscripcionInscripcion extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     nombreApoderado: Schema.Attribute.String;
     nombreJugador: Schema.Attribute.String & Schema.Attribute.Required;
-    programa: Schema.Attribute.Relation<'manyToOne', 'api::programa.programa'>;
+    programaInteres: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::programa.programa'
+    >;
     publishedAt: Schema.Attribute.DateTime;
-    sede: Schema.Attribute.Relation<'manyToOne', 'api::sede.sede'>;
+    sedeInteres: Schema.Attribute.Relation<'manyToOne', 'api::sede.sede'>;
     telefono: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiJugadorCadeteJugadorCadete
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'jugador_cadetes';
+  info: {
+    displayName: 'Jugador Cadete';
+    pluralName: 'jugador-cadetes';
+    singularName: 'jugador-cadete';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anioIngreso: Schema.Attribute.String;
+    categoria: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    foto: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    historia: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::jugador-cadete.jugador-cadete'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String;
+    posicion: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -667,12 +844,18 @@ export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    caracteristicas: Schema.Attribute.RichText;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     descripcion: Schema.Attribute.Text;
+    destacado: Schema.Attribute.Boolean;
     edades: Schema.Attribute.String;
     etiquetaNumero: Schema.Attribute.String;
+    galeria: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
     horarios: Schema.Attribute.String;
     imagen: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     inscripcions: Schema.Attribute.Relation<
@@ -687,6 +870,7 @@ export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     orden: Schema.Attribute.Integer;
     publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'titulo'>;
     subtituloCorto: Schema.Attribute.String;
     titulo: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -786,7 +970,7 @@ export interface ApiSedeSede extends Struct.CollectionTypeSchema {
     director: Schema.Attribute.String;
     edades: Schema.Attribute.String;
     googleMapsQuery: Schema.Attribute.String;
-    horariosDetalle: Schema.Attribute.String;
+    horariosDetalle: Schema.Attribute.Text;
     inscripcions: Schema.Attribute.Relation<
       'oneToMany',
       'api::inscripcion.inscripcion'
@@ -1342,9 +1526,14 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::auspiciador.auspiciador': ApiAuspiciadorAuspiciador;
+      'api::cuerpo-tecnico.cuerpo-tecnico': ApiCuerpoTecnicoCuerpoTecnico;
+      'api::experiencia-internacional.experiencia-internacional': ApiExperienciaInternacionalExperienciaInternacional;
+      'api::galeria-item.galeria-item': ApiGaleriaItemGaleriaItem;
       'api::global-config.global-config': ApiGlobalConfigGlobalConfig;
       'api::hero-section.hero-section': ApiHeroSectionHeroSection;
       'api::inscripcion.inscripcion': ApiInscripcionInscripcion;
+      'api::jugador-cadete.jugador-cadete': ApiJugadorCadeteJugadorCadete;
       'api::nosotros-section.nosotros-section': ApiNosotrosSectionNosotrosSection;
       'api::noticia.noticia': ApiNoticiaNoticia;
       'api::programa.programa': ApiProgramaPrograma;

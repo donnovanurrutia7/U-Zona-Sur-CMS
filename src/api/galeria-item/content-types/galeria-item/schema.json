@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "galeria_items",
+  "info": {
+    "singularName": "galeria-item",
+    "pluralName": "galeria-items",
+    "displayName": "Galeria Item"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string"
+    },
+    "categoria": {
+      "type": "enumeration",
+      "enum": [
+        "entrenamientos",
+        "competencias",
+        "actividades",
+        "premiaciones"
+      ]
+    },
+    "archivo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "fecha": {
+      "type": "date"
+    }
+  }
+}

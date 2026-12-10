@@ -49,7 +49,27 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::inscripcion.inscripcion",
-      "mappedBy": "programa"
+      "mappedBy": "programaInteres"
+    },
+    "destacado": {
+      "type": "boolean"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titulo"
+    },
+    "caracteristicas": {
+      "type": "richtext"
+    },
+    "galeria": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     }
   }
 }

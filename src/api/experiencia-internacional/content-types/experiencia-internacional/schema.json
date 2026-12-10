@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiencia_internacionals",
+  "info": {
+    "singularName": "experiencia-internacional",
+    "pluralName": "experiencia-internacionals",
+    "displayName": "Experiencia Internacional"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string"
+    },
+    "anio": {
+      "type": "string"
+    },
+    "destino": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "richtext"
+    },
+    "portada": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "galeria": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "destacada": {
+      "type": "boolean"
+    }
+  }
+}

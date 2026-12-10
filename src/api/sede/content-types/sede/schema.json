@@ -30,7 +30,7 @@
       "type": "string"
     },
     "horariosDetalle": {
-      "type": "string"
+      "type": "text"
     },
     "telefono": {
       "type": "string"
@@ -54,7 +54,7 @@
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::inscripcion.inscripcion",
-      "mappedBy": "sede"
+      "mappedBy": "sedeInteres"
     }
   }
 }

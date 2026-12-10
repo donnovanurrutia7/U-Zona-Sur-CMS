@@ -15,9 +15,8 @@
       "type": "string",
       "required": true
     },
-    "anioNacimiento": {
-      "type": "integer",
-      "required": true
+    "fechaNacimiento": {
+      "type": "date"
     },
     "nombreApoderado": {
       "type": "string"
@@ -30,13 +29,13 @@
       "type": "email",
       "required": true
     },
-    "sede": {
+    "sedeInteres": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::sede.sede",
       "inversedBy": "inscripcions"
     },
-    "programa": {
+    "programaInteres": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::programa.programa",
