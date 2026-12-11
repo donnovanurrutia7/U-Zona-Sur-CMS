@@ -55,6 +55,12 @@
       "relation": "oneToMany",
       "target": "api::inscripcion.inscripcion",
       "mappedBy": "sedeInteres"
+    },
+    "galeria_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::galeria-item.galeria-item",
+      "mappedBy": "sede"
     }
   }
 }

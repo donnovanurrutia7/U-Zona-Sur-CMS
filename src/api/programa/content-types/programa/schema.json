@@ -70,6 +70,12 @@
         "videos",
         "audios"
       ]
+    },
+    "galeria_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::galeria-item.galeria-item",
+      "mappedBy": "programa"
     }
   }
 }

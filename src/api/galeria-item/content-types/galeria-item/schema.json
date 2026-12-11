@@ -20,7 +20,9 @@
         "entrenamientos",
         "competencias",
         "actividades",
-        "premiaciones"
+        "premiaciones",
+        "giras",
+        "amistosos"
       ]
     },
     "archivo": {
@@ -38,6 +40,18 @@
     },
     "fecha": {
       "type": "date"
+    },
+    "sede": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::sede.sede",
+      "inversedBy": "galeria_items"
+    },
+    "programa": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::programa.programa",
+      "inversedBy": "galeria_items"
     }
   }
 }

@@ -597,7 +597,14 @@ export interface ApiGaleriaItemGaleriaItem extends Struct.CollectionTypeSchema {
   attributes: {
     archivo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     categoria: Schema.Attribute.Enumeration<
-      ['entrenamientos', 'competencias', 'actividades', 'premiaciones']
+      [
+        'entrenamientos',
+        'competencias',
+        'actividades',
+        'premiaciones',
+        'giras',
+        'amistosos',
+      ]
     >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -609,7 +616,9 @@ export interface ApiGaleriaItemGaleriaItem extends Struct.CollectionTypeSchema {
       'api::galeria-item.galeria-item'
     > &
       Schema.Attribute.Private;
+    programa: Schema.Attribute.Relation<'manyToOne', 'api::programa.programa'>;
     publishedAt: Schema.Attribute.DateTime;
+    sede: Schema.Attribute.Relation<'manyToOne', 'api::sede.sede'>;
     titulo: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -856,6 +865,10 @@ export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
       'images' | 'files' | 'videos' | 'audios',
       true
     >;
+    galeria_items: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::galeria-item.galeria-item'
+    >;
     horarios: Schema.Attribute.String;
     imagen: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     inscripcions: Schema.Attribute.Relation<
@@ -969,6 +982,10 @@ export interface ApiSedeSede extends Struct.CollectionTypeSchema {
     direccion: Schema.Attribute.String;
     director: Schema.Attribute.String;
     edades: Schema.Attribute.String;
+    galeria_items: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::galeria-item.galeria-item'
+    >;
     googleMapsQuery: Schema.Attribute.String;
     horariosDetalle: Schema.Attribute.Text;
     inscripcions: Schema.Attribute.Relation<
