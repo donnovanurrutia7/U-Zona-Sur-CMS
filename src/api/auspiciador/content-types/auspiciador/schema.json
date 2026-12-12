@@ -24,6 +24,12 @@
         "audios"
       ]
     },
+    "etiquetaSuperior": {
+      "type": "string"
+    },
+    "subtituloInferior": {
+      "type": "string"
+    },
     "url": {
       "type": "string"
     },

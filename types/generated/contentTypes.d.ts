@@ -494,6 +494,7 @@ export interface ApiAuspiciadorAuspiciador extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    etiquetaSuperior: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -504,6 +505,7 @@ export interface ApiAuspiciadorAuspiciador extends Struct.CollectionTypeSchema {
     nombre: Schema.Attribute.String;
     orden: Schema.Attribute.Integer;
     publishedAt: Schema.Attribute.DateTime;
+    subtituloInferior: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
