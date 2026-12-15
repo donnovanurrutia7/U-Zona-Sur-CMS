@@ -11,6 +11,9 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "fechaInscripcion": {
+      "type": "date"
+    },
     "nombreJugador": {
       "type": "string",
       "required": true
@@ -52,6 +55,10 @@
         "Contactado",
         "Inscrito"
       ]
+    },
+    "solicitaClasePrueba": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

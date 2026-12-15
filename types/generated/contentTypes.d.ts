@@ -717,6 +717,7 @@ export interface ApiInscripcionInscripcion extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     estado: Schema.Attribute.Enumeration<['Nuevo', 'Contactado', 'Inscrito']>;
+    fechaInscripcion: Schema.Attribute.Date;
     fechaNacimiento: Schema.Attribute.Date;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -732,6 +733,8 @@ export interface ApiInscripcionInscripcion extends Struct.CollectionTypeSchema {
     >;
     publishedAt: Schema.Attribute.DateTime;
     sedeInteres: Schema.Attribute.Relation<'manyToOne', 'api::sede.sede'>;
+    solicitaClasePrueba: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     telefono: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
