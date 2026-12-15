@@ -923,6 +923,8 @@ export interface ApiPromocionActivaPromocionActiva
       'api::promocion-activa.promocion-activa'
     > &
       Schema.Attribute.Private;
+    mostrarWhatsApp: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
     publishedAt: Schema.Attribute.DateTime;
     titulo: Schema.Attribute.String;
     tituloDestacado: Schema.Attribute.String;
