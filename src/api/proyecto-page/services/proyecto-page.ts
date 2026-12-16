@@ -1,3 +1,5 @@
-import { factories } from '@strapi/strapi';
+'use strict';
 
-export default factories.createCoreService('api::proyecto-page.proyecto-page');
+const { createCoreService } = require('@strapi/strapi').factories;
+
+module.exports = createCoreService('api::proyecto-page.proyecto-page');
