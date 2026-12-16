@@ -12,10 +12,12 @@
   "pluginOptions": {},
   "attributes": {
     "kicker": {
-      "type": "string"
+      "type": "string",
+      "default": "04 / PROYECCIÓN DEPORTIVA"
     },
     "titulo": {
-      "type": "string"
+      "type": "text",
+      "default": "ENTRENAR HOY.\nSOÑAR EN GRANDE."
     },
     "descripcion": {
       "type": "text"
@@ -29,6 +31,18 @@
         "videos",
         "audios"
       ]
+    },
+    "textoImagen": {
+      "type": "string",
+      "default": "EL TALENTO SE TRABAJA EN EQUIPO"
+    },
+    "textoBoton": {
+      "type": "string",
+      "default": "CONOCE NUESTRO PROYECTO ↗"
+    },
+    "urlBoton": {
+      "type": "string",
+      "default": "/proyecto"
     },
     "pilares": {
       "type": "component",
