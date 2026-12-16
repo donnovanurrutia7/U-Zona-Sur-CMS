@@ -1029,6 +1029,87 @@ export interface ApiProyeccionSectionProyeccionSection
   };
 }
 
+export interface ApiProyectoPageProyectoPage extends Struct.SingleTypeSchema {
+  collectionName: 'proyecto_pages';
+  info: {
+    displayName: 'Proyecto Page';
+    pluralName: 'proyecto-pages';
+    singularName: 'proyecto-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aspectosMetodologia: Schema.Attribute.Component<
+      'shared.pilar-proyeccion',
+      true
+    >;
+    beneficios: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Filtros de captaci\u00F3n para el ingreso al f\u00FAtbol formativo de Universidad de Chile.\nVisitas exclusivas al Centro Deportivo Azul (CDA).\nDesfile de Escuelas Oficiales en la previa de encuentros del plantel profesional en el Estadio Nacional.\nParticipaci\u00F3n en el Torneo Nacional de Escuelas Oficiales.\nParticipaci\u00F3n en campeonatos nacionales.\nParticipaci\u00F3n en giras deportivas internacionales.\nUso exclusivo del uniforme Adidas de Escuelas Oficiales.\nBeneficio de descuento del 15% en Tienda Azul.'>;
+    beneficiosKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'05 / SER PARTE DE LA U'>;
+    beneficiosTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Beneficios exclusivos de nuestras Escuelas Oficiales'>;
+    convicciones: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Creemos en el f\u00FAtbol como una herramienta educativa que permite fomentar h\u00E1bitos de vida saludable, fortalecer las habilidades sociales y contribuir al desarrollo integral de nuestros deportistas.\nNuestras Escuelas Oficiales abren sus puertas sin importar las condiciones f\u00EDsicas o futbol\u00EDsticas de quienes desean participar.\nCreemos en el trabajo, el esfuerzo, la perseverancia y la pasi\u00F3n como elementos fundamentales para alcanzar nuestros objetivos.'>;
+    conviccionesKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'04 / NUESTRAS CONVICCIONES'>;
+    conviccionesTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'El f\u00FAtbol es para todos y todas'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'\u00DAnete a la Familia Azul y agenda tu clase de prueba en San Bernardo, Paine, Buin o Pirque.'>;
+    ctaKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'GRACIAS POR SER PARTE DE LA FAMILIA AZUL'>;
+    ctaTextoBoton: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'AGENDAR CLASE DE PRUEBA \u2197'>;
+    ctaTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u00BFListo para vivir la experiencia Azul?'>;
+    ctaUrlBoton: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/#inscripcion'>;
+    heroDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Conoce nuestra misi\u00F3n, visi\u00F3n, metodolog\u00EDa oficial, convicciones y beneficios exclusivos de las Escuelas Oficiales de Universidad de Chile en la Zona Sur.'>;
+    heroKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'PROYECTO FORMATIVO \u2022 ZONA SUR'>;
+    heroTitulo: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'FORMANDO PERSONAS\nY FUTBOLISTAS.'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::proyecto-page.proyecto-page'
+    > &
+      Schema.Attribute.Private;
+    metodologiaDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Nuestro modelo est\u00E1 basado en el juego y en una ense\u00F1anza progresiva que respeta las capacidades, necesidades y etapas de desarrollo de cada jugador, abordando de manera integral los cinco aspectos fundamentales del f\u00FAtbol:'>;
+    metodologiaKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'03 / METODOLOG\u00CDA OFICIAL'>;
+    metodologiaTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u00ABEnse\u00F1amos el f\u00FAtbol a la medida del ni\u00F1o\u00BB'>;
+    misionDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Entregar una formaci\u00F3n futbol\u00EDstica integral y de calidad, mediante una metodolog\u00EDa de ense\u00F1anza progresiva, inclusiva y adaptada a las necesidades de cada deportista. Buscamos potenciar las capacidades futbol\u00EDsticas de nuestros alumnos y alumnas, promoviendo valores y habilidades sociales que contribuyan a su desarrollo deportivo y personal.'>;
+    misionKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'01 / NUESTRA MISI\u00D3N'>;
+    misionTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Formaci\u00F3n integral e inclusiva'>;
+    pilaresDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Promovemos adem\u00E1s la perseverancia, la empat\u00EDa, la solidaridad, el compa\u00F1erismo y el trabajo en equipo.'>;
+    pilaresTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Nuestros Pilares Institucionales'>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    visionDescripcion: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Consolidarnos como un referente en la formaci\u00F3n y el perfeccionamiento futbol\u00EDstico, reconocidos por nuestro profesionalismo, metodolog\u00EDa de ense\u00F1anza y compromiso con el desarrollo integral de nuestros deportistas, proyectando a nuestros jugadores hacia el f\u00FAtbol formativo de Universidad de Chile.'>;
+    visionKicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'02 / NUESTRA VISI\u00D3N'>;
+    visionTitulo: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Referentes en proyecci\u00F3n deportiva'>;
+  };
+}
+
 export interface ApiSedeSede extends Struct.CollectionTypeSchema {
   collectionName: 'sedes';
   info: {
@@ -1623,6 +1704,7 @@ declare module '@strapi/strapi' {
       'api::programa.programa': ApiProgramaPrograma;
       'api::promocion-activa.promocion-activa': ApiPromocionActivaPromocionActiva;
       'api::proyeccion-section.proyeccion-section': ApiProyeccionSectionProyeccionSection;
+      'api::proyecto-page.proyecto-page': ApiProyectoPageProyectoPage;
       'api::sede.sede': ApiSedeSede;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
