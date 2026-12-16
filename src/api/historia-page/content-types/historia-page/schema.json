@@ -1,0 +1,78 @@
+{
+  "kind": "singleType",
+  "collectionName": "historia_pages",
+  "info": {
+    "singularName": "historia-page",
+    "pluralName": "historia-pages",
+    "displayName": "Historia Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "kicker": {
+      "type": "string"
+    },
+    "tituloPrincipal": {
+      "type": "string"
+    },
+    "tituloDestacado": {
+      "type": "string"
+    },
+    "bajada": {
+      "type": "text"
+    },
+    "relatoKicker": {
+      "type": "string"
+    },
+    "relatoTitulo": {
+      "type": "string"
+    },
+    "parrafo1": {
+      "type": "text"
+    },
+    "parrafo2": {
+      "type": "text"
+    },
+    "citaDestacada": {
+      "type": "text"
+    },
+    "imagenPrincipal": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "etiquetaFoto": {
+      "type": "string"
+    },
+    "hitosKicker": {
+      "type": "string"
+    },
+    "hitosTitulo": {
+      "type": "string"
+    },
+    "hitosTituloDestacado": {
+      "type": "string"
+    },
+    "hitos": {
+      "type": "component",
+      "component": "shared.hitos",
+      "repeatable": true
+    },
+    "ctaKicker": {
+      "type": "string"
+    },
+    "ctaTitulo": {
+      "type": "string"
+    },
+    "ctaDescripcion": {
+      "type": "text"
+    }
+  }
+}

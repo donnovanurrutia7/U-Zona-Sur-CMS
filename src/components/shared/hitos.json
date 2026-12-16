@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_hitos",
+  "info": {
+    "displayName": "Hitos"
+  },
+  "options": {},
+  "attributes": {
+    "etapa": {
+      "type": "string"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

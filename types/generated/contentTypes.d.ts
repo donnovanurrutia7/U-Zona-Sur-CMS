@@ -700,6 +700,53 @@ export interface ApiHeroSectionHeroSection extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiHistoriaPageHistoriaPage extends Struct.SingleTypeSchema {
+  collectionName: 'historia_pages';
+  info: {
+    displayName: 'Historia Page';
+    pluralName: 'historia-pages';
+    singularName: 'historia-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    bajada: Schema.Attribute.Text;
+    citaDestacada: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaDescripcion: Schema.Attribute.Text;
+    ctaKicker: Schema.Attribute.String;
+    ctaTitulo: Schema.Attribute.String;
+    etiquetaFoto: Schema.Attribute.String;
+    hitos: Schema.Attribute.Component<'shared.hitos', true>;
+    hitosKicker: Schema.Attribute.String;
+    hitosTitulo: Schema.Attribute.String;
+    hitosTituloDestacado: Schema.Attribute.String;
+    imagenPrincipal: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    kicker: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::historia-page.historia-page'
+    > &
+      Schema.Attribute.Private;
+    parrafo1: Schema.Attribute.Text;
+    parrafo2: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    relatoKicker: Schema.Attribute.String;
+    relatoTitulo: Schema.Attribute.String;
+    tituloDestacado: Schema.Attribute.String;
+    tituloPrincipal: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiInscripcionInscripcion extends Struct.CollectionTypeSchema {
   collectionName: 'inscripcions';
   info: {
@@ -1556,6 +1603,7 @@ declare module '@strapi/strapi' {
       'api::galeria-item.galeria-item': ApiGaleriaItemGaleriaItem;
       'api::global-config.global-config': ApiGlobalConfigGlobalConfig;
       'api::hero-section.hero-section': ApiHeroSectionHeroSection;
+      'api::historia-page.historia-page': ApiHistoriaPageHistoriaPage;
       'api::inscripcion.inscripcion': ApiInscripcionInscripcion;
       'api::jugador-cadete.jugador-cadete': ApiJugadorCadeteJugadorCadete;
       'api::nosotros-section.nosotros-section': ApiNosotrosSectionNosotrosSection;
