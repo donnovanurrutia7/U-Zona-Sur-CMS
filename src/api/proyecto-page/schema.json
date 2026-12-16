@@ -1,0 +1,120 @@
+{
+  "kind": "singleType",
+  "collectionName": "proyecto_pages",
+  "info": {
+    "singularName": "proyecto-page",
+    "pluralName": "proyecto-pages",
+    "displayName": "Proyecto Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroKicker": {
+      "type": "string",
+      "default": "PROYECTO FORMATIVO • ZONA SUR"
+    },
+    "heroTitulo": {
+      "type": "text",
+      "default": "FORMANDO PERSONAS\nY FUTBOLISTAS."
+    },
+    "heroDescripcion": {
+      "type": "text",
+      "default": "Conoce nuestra misión, visión, metodología oficial, convicciones y beneficios exclusivos de las Escuelas Oficiales de Universidad de Chile en la Zona Sur."
+    },
+    "misionKicker": {
+      "type": "string",
+      "default": "01 / NUESTRA MISIÓN"
+    },
+    "misionTitulo": {
+      "type": "string",
+      "default": "Formación integral e inclusiva"
+    },
+    "misionDescripcion": {
+      "type": "text",
+      "default": "Entregar una formación futbolística integral y de calidad, mediante una metodología de enseñanza progresiva, inclusiva y adaptada a las necesidades de cada deportista. Buscamos potenciar las capacidades futbolísticas de nuestros alumnos y alumnas, promoviendo valores y habilidades sociales que contribuyan a su desarrollo deportivo y personal."
+    },
+    "visionKicker": {
+      "type": "string",
+      "default": "02 / NUESTRA VISIÓN"
+    },
+    "visionTitulo": {
+      "type": "string",
+      "default": "Referentes en proyección deportiva"
+    },
+    "visionDescripcion": {
+      "type": "text",
+      "default": "Consolidarnos como un referente en la formación y el perfeccionamiento futbolístico, reconocidos por nuestro profesionalismo, metodología de enseñanza y compromiso con el desarrollo integral de nuestros deportistas, proyectando a nuestros jugadores hacia el fútbol formativo de Universidad de Chile."
+    },
+    "metodologiaKicker": {
+      "type": "string",
+      "default": "03 / METODOLOGÍA OFICIAL"
+    },
+    "metodologiaTitulo": {
+      "type": "string",
+      "default": "«Enseñamos el fútbol a la medida del niño»"
+    },
+    "metodologiaDescripcion": {
+      "type": "text",
+      "default": "Nuestro modelo está basado en el juego y en una enseñanza progresiva que respeta las capacidades, necesidades y etapas de desarrollo de cada jugador, abordando de manera integral los cinco aspectos fundamentales del fútbol:"
+    },
+    "aspectosMetodologia": {
+      "type": "component",
+      "component": "shared.pilar-proyeccion",
+      "repeatable": true
+    },
+    "conviccionesKicker": {
+      "type": "string",
+      "default": "04 / NUESTRAS CONVICCIONES"
+    },
+    "conviccionesTitulo": {
+      "type": "string",
+      "default": "El fútbol es para todos y todas"
+    },
+    "convicciones": {
+      "type": "text",
+      "default": "Creemos en el fútbol como una herramienta educativa que permite fomentar hábitos de vida saludable, fortalecer las habilidades sociales y contribuir al desarrollo integral de nuestros deportistas.\nNuestras Escuelas Oficiales abren sus puertas sin importar las condiciones físicas o futbolísticas de quienes desean participar.\nCreemos en el trabajo, el esfuerzo, la perseverancia y la pasión como elementos fundamentales para alcanzar nuestros objetivos."
+    },
+    "pilaresTitulo": {
+      "type": "string",
+      "default": "Nuestros Pilares Institucionales"
+    },
+    "pilaresDescripcion": {
+      "type": "text",
+      "default": "Promovemos además la perseverancia, la empatía, la solidaridad, el compañerismo y el trabajo en equipo."
+    },
+    "beneficiosKicker": {
+      "type": "string",
+      "default": "05 / SER PARTE DE LA U"
+    },
+    "beneficiosTitulo": {
+      "type": "string",
+      "default": "Beneficios exclusivos de nuestras Escuelas Oficiales"
+    },
+    "beneficios": {
+      "type": "text",
+      "default": "Filtros de captación para el ingreso al fútbol formativo de Universidad de Chile.\nVisitas exclusivas al Centro Deportivo Azul (CDA).\nDesfile de Escuelas Oficiales en la previa de encuentros del plantel profesional en el Estadio Nacional.\nParticipación en el Torneo Nacional de Escuelas Oficiales.\nParticipación en campeonatos nacionales.\nParticipación en giras deportivas internacionales.\nUso exclusivo del uniforme Adidas de Escuelas Oficiales.\nBeneficio de descuento del 15% en Tienda Azul."
+    },
+    "ctaKicker": {
+      "type": "string",
+      "default": "GRACIAS POR SER PARTE DE LA FAMILIA AZUL"
+    },
+    "ctaTitulo": {
+      "type": "string",
+      "default": "¿Listo para vivir la experiencia Azul?"
+    },
+    "ctaDescripcion": {
+      "type": "text",
+      "default": "Únete a la Familia Azul y agenda tu clase de prueba en San Bernardo, Paine, Buin o Pirque."
+    },
+    "ctaTextoBoton": {
+      "type": "string",
+      "default": "AGENDAR CLASE DE PRUEBA ↗"
+    },
+    "ctaUrlBoton": {
+      "type": "string",
+      "default": "/#inscripcion"
+    }
+  }
+}
