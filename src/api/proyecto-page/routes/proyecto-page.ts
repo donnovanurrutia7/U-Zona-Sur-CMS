@@ -1,3 +1,5 @@
-import { factories } from '@strapi/strapi';
+'use strict';
 
-export default factories.createCoreRouter('api::proyecto-page.proyecto-page');
+const { createCoreRouter } = require('@strapi/strapi').factories;
+
+module.exports = createCoreRouter('api::proyecto-page.proyecto-page');
