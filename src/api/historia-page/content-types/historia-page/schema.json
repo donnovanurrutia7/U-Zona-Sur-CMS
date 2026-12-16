@@ -70,7 +70,7 @@
     },
     "pilares": {
       "type": "component",
-      "component": "shared.pilar-proyeccion",
+      "component": "shared.valor-institucional",
       "repeatable": true
     },
     "ctaKicker": {

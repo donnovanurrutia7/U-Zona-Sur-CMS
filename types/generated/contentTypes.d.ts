@@ -739,7 +739,7 @@ export interface ApiHistoriaPageHistoriaPage extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     parrafo1: Schema.Attribute.Text;
     parrafo2: Schema.Attribute.Text;
-    pilares: Schema.Attribute.Component<'shared.pilar-proyeccion', true>;
+    pilares: Schema.Attribute.Component<'shared.valor-institucional', true>;
     pilaresTitulo: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     relatoKicker: Schema.Attribute.String;
