@@ -597,7 +597,10 @@ export interface ApiGaleriaItemGaleriaItem extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    archivo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    archivo: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
     categoria: Schema.Attribute.Enumeration<
       [
         'entrenamientos',
@@ -736,6 +739,8 @@ export interface ApiHistoriaPageHistoriaPage extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     parrafo1: Schema.Attribute.Text;
     parrafo2: Schema.Attribute.Text;
+    pilares: Schema.Attribute.Component<'shared.pilar-proyeccion', true>;
+    pilaresTitulo: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     relatoKicker: Schema.Attribute.String;
     relatoTitulo: Schema.Attribute.String;
@@ -1001,7 +1006,8 @@ export interface ApiProyeccionSectionProyeccionSection
     imagenLateral: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios'
     >;
-    kicker: Schema.Attribute.String;
+    kicker: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'04 / PROYECCI\u00D3N DEPORTIVA'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1010,10 +1016,16 @@ export interface ApiProyeccionSectionProyeccionSection
       Schema.Attribute.Private;
     pilares: Schema.Attribute.Component<'shared.pilar-proyeccion', true>;
     publishedAt: Schema.Attribute.DateTime;
-    titulo: Schema.Attribute.String;
+    textoBoton: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'CONOCE NUESTRO PROYECTO \u2197'>;
+    textoImagen: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'EL TALENTO SE TRABAJA EN EQUIPO'>;
+    titulo: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'ENTRENAR HOY.\nSO\u00D1AR EN GRANDE.'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    urlBoton: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/proyecto'>;
   };
 }
 

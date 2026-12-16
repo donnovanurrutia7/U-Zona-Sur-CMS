@@ -65,6 +65,14 @@
       "component": "shared.hitos",
       "repeatable": true
     },
+    "pilaresTitulo": {
+      "type": "string"
+    },
+    "pilares": {
+      "type": "component",
+      "component": "shared.pilar-proyeccion",
+      "repeatable": true
+    },
     "ctaKicker": {
       "type": "string"
     },
